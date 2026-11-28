@@ -1,127 +1,213 @@
 ---
 layout: default
 ---
-{% unless site.data.resume %}
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            {% if page.cv_pdf contains '://' %}
-              href="{{ page.cv_pdf }}"
-            {% else %}
-              href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}"
-            {% endif %}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-          >
-            <i class="fa-solid fa-file-pdf"></i>
-          </a>
-        {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
-      {% endif %}
-    </header>
+{% assign r = site.data.resume %}
 
-    <article>
-      <div class="cv">
-        {% for entry in site.data.cv %}
-          <a class="anchor" id="{{ entry.title }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ entry.title }}</h3>
-            <div>
-              {% if entry.type == 'list' %}
-                {% include cv/list.liquid %}
-              {% elsif entry.type == 'map' %}
-                {% include cv/map.liquid %}
-              {% elsif entry.type == 'nested_list' %}
-                {% include cv/nested_list.liquid %}
-              {% elsif entry.type == 'time_table' %}
-                {% include cv/time_table.liquid %}
-              {% elsif entry.type == 'list_groups' %}
-                {% include cv/list_groups.liquid %}
+<header class="ed-page-head">
+  <div>
+    <div class="ed-mono">04 / Curriculum Vitae</div>
+    <h1 class="ed-page-title">{{ r.basics.name | default: site.first_name }}</h1>
+    <p class="ed-page-desc">{{ r.basics.summary }}</p>
+  </div>
+  <div style="display:flex; gap:16px; font-family:var(--ed-font-mono); font-size:0.76rem;">
+    {% if page.cv_pdf %}
+      <a
+        class="ed-ulink"
+        style="color:var(--ed-ink) !important; font-weight:600;"
+        href="{% if page.cv_pdf contains '://' %}{{ page.cv_pdf }}{% else %}{{ page.cv_pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Download PDF &rarr;
+      </a>
+    {% endif %}
+    {% if r.basics.email %}
+      <a class="ed-ulink" href="mailto:{{ r.basics.email }}">{{ r.basics.email }}</a>
+    {% endif %}
+  </div>
+</header>
+
+<nav class="ed-cv-jump" aria-label="CV sections">
+  {% if r.education.size > 0 %}<a href="#cv-education">Education</a>{% endif %}
+  {% if r.work.size > 0 %}<a href="#cv-experience">Experience</a>{% endif %}
+  {% if r.publications.size > 0 %}<a href="#cv-publications">Publications</a>{% endif %}
+  {% if r.projects.size > 0 %}<a href="#cv-projects">Projects</a>{% endif %}
+  {% if r.awards.size > 0 %}<a href="#cv-awards">Awards</a>{% endif %}
+  {% if r.skills.size > 0 %}<a href="#cv-skills">Skills &amp; Languages</a>{% endif %}
+</nav>
+
+{% if r.education and r.education.size > 0 %}
+  <section class="ed-cv-section" id="cv-education">
+    <h2 class="ed-cv-section-title">
+      <span>Education</span>
+      <span class="ed-mono">{{ r.education.size }}</span>
+    </h2>
+    <div class="ed-timeline">
+      {% for edu in r.education %}
+        <div class="ed-timeline-item">
+          <div class="ed-timeline-date">{{ edu.startDate }} — {{ edu.endDate | default: 'Present' }}</div>
+          <div>
+            <h3 class="ed-timeline-title">
+              {% if edu.url %}
+                <a href="{{ edu.url }}" target="_blank" rel="noopener noreferrer">{{ edu.institution }}</a>
               {% else %}
-                {{ entry.contents }}
+                {{ edu.institution }}
               {% endif %}
-            </div>
-          </div>
-        {% endfor %}
-      </div>
-    </article>
-  </div>
-{% else %}
-  <div class="post">
-    <header class="post-header">
-      <h1 class="post-title">
-        {{ page.title }}
-        {% if page.cv_pdf %}
-          <a
-            {% if page.cv_pdf contains '://' %}
-              href="{{ page.cv_pdf }}"
-            {% else %}
-              href="{{ page.cv_pdf | prepend: 'assets/pdf/' | relative_url }}"
+            </h3>
+            <p class="ed-timeline-sub"><strong>{{ edu.studyType }}</strong> · {{ edu.area }}</p>
+            {% if edu.supervisor %}
+              <p class="ed-timeline-desc">Supervisor: {{ edu.supervisor }}</p>
             {% endif %}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="float-right"
-          >
-            <i class="fa-solid fa-file-pdf"></i>
-          </a>
-        {% endif %}
-      </h1>
-      {% if page.description %}
-        <p class="post-description">{{ page.description }}</p>
-      {% endif %}
-    </header>
-
-    <article>
-      <div class="cv">
-        {% for data in site.data.resume %}
-          {% if site.jsonresume and site.jsonresume.size > 0 %}
-            {% unless site.jsonresume contains data[0] %}
-              {% continue %}
-            {% endunless %}
-          {% endif %}
-          {% if data[0] == 'meta' or data[1].size == 0 %} {% continue %} {% endif %}
-          <a class="anchor" id="{{ data[0] }}"></a>
-          <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ data[0] | capitalize }}</h3>
-            <div>
-              {% case data[0] %}
-                {% when 'basics' %}
-                  {% include resume/basics.liquid %}
-                {% when 'education' %}
-                  {% include resume/education.liquid %}
-                {% when 'work' %}
-                  {% include resume/work.liquid %}
-                {% when 'volunteer' %}
-                  {% include resume/volunteer.liquid %}
-                {% when 'projects' %}
-                  {% include resume/projects.liquid %}
-                {% when 'awards' %}
-                  {% include resume/awards.liquid %}
-                {% when 'skills' %}
-                  {% include resume/skills.liquid %}
-                {% when 'publications' %}
-                  {% include resume/publications.liquid %}
-                {% when 'languages' %}
-                  {% include resume/languages.liquid %}
-                {% when 'interests' %}
-                  {% include resume/interests.liquid %}
-                {% when 'certificates' %}
-                  {% include resume/certificates.liquid %}
-                {% when 'references' %}
-                  {% include resume/references.liquid %}
-                {% else %}
-
-              {% endcase %}
-            </div>
           </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% if r.work and r.work.size > 0 %}
+  <section class="ed-cv-section" id="cv-experience">
+    <h2 class="ed-cv-section-title">
+      <span>Experience</span>
+      <span class="ed-mono">{{ r.work.size }}</span>
+    </h2>
+    <div class="ed-timeline">
+      {% for job in r.work %}
+        <div class="ed-timeline-item">
+          <div class="ed-timeline-date">
+            {{ job.startDate | slice: 0, 7 }} — {{ job.endDate | slice: 0, 7 | default: 'Present' }}
+          </div>
+          <div>
+            <h3 class="ed-timeline-title">
+              {% if job.url %}
+                <a href="{{ job.url }}" target="_blank" rel="noopener noreferrer">{{ job.name }}</a>
+              {% else %}
+                {{ job.name }}
+              {% endif %}
+            </h3>
+            <p class="ed-timeline-sub"><strong>{{ job.position }}</strong></p>
+            {% if job.summary %}
+              <p class="ed-timeline-desc">{{ job.summary }}</p>
+            {% endif %}
+            {% if job.highlights and job.highlights.size > 0 %}
+              <div class="ed-timeline-tags">{{ job.highlights | join: ' · ' }}</div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% if r.publications and r.publications.size > 0 %}
+  <section class="ed-cv-section" id="cv-publications">
+    <h2 class="ed-cv-section-title">
+      <span>Publications</span>
+      <a class="ed-more-link" href="{{ '/publications/' | relative_url }}">Detailed view &rarr;</a>
+    </h2>
+    <div class="ed-timeline">
+      {% for pub in r.publications %}
+        <div class="ed-timeline-item">
+          <div class="ed-timeline-date">{{ pub.releaseDate }}</div>
+          <div>
+            <h3 class="ed-timeline-title">
+              {% if pub.url %}
+                <a href="{{ pub.url | relative_url }}" {% if pub.url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>
+                  {{ pub.name }}
+                </a>
+              {% else %}
+                {{ pub.name }}
+              {% endif %}
+            </h3>
+            <p class="ed-timeline-sub" style="font-family:var(--ed-font-serif); font-style:italic;">{{ pub.publisher }}</p>
+            {% if pub.summary %}
+              <p class="ed-timeline-desc">{{ pub.summary }}</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% if r.projects and r.projects.size > 0 %}
+  <section class="ed-cv-section" id="cv-projects">
+    <h2 class="ed-cv-section-title">
+      <span>Open-Source Projects</span>
+      <span class="ed-mono">{{ r.projects.size }}</span>
+    </h2>
+    <div class="ed-timeline">
+      {% for proj in r.projects %}
+        <div class="ed-timeline-item">
+          <div class="ed-timeline-date">{{ proj.label | default: 'Project' | upcase }}</div>
+          <div>
+            <h3 class="ed-timeline-title">
+              {% if proj.url %}
+                <a href="{{ proj.url }}" target="_blank" rel="noopener noreferrer">{{ proj.name }} &#8599;</a>
+              {% else %}
+                {{ proj.name }}
+              {% endif %}
+            </h3>
+            <p class="ed-timeline-desc">{{ proj.summary }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% if r.awards and r.awards.size > 0 %}
+  <section class="ed-cv-section" id="cv-awards">
+    <h2 class="ed-cv-section-title">
+      <span>Honors &amp; Awards</span>
+      <span class="ed-mono">{{ r.awards.size }}</span>
+    </h2>
+    <div class="ed-timeline">
+      {% for award in r.awards %}
+        <div class="ed-timeline-item">
+          <div class="ed-timeline-date">{{ award.date }}</div>
+          <div>
+            <h3 class="ed-timeline-title">
+              {% if award.url %}
+                <a href="{{ award.url }}" target="_blank" rel="noopener noreferrer">{{ award.title }} &#8599;</a>
+              {% else %}
+                {{ award.title }}
+              {% endif %}
+            </h3>
+            {% if award.awarder %}
+              <p class="ed-timeline-sub">{{ award.awarder }}</p>
+            {% endif %}
+            {% if award.summary %}
+              <p class="ed-timeline-desc">{{ award.summary }}</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{% if r.skills and r.skills.size > 0 %}
+  <section class="ed-cv-section" id="cv-skills">
+    <h2 class="ed-cv-section-title">
+      <span>Skills &amp; Languages</span>
+    </h2>
+    <div class="ed-skills-flat">
+      {% for sk in r.skills %}
+        <div>
+          <h4>{{ sk.name }}</h4>
+          <p>{{ sk.keywords | join: ' · ' }}</p>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% if r.languages and r.languages.size > 0 %}
+      <div style="margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--ed-rule); font-size:0.9rem; color:var(--ed-ink-secondary);">
+        <span class="ed-mono" style="margin-right:10px;">Languages:</span>
+        {% for lang in r.languages %}
+          <span>{{ lang.language }} ({{ lang.fluency }}){% unless forloop.last %} · {% endunless %}</span>
         {% endfor %}
       </div>
-    </article>
-  </div>
-{% endunless %}
+    {% endif %}
+  </section>
+{% endif %}

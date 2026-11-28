@@ -46,9 +46,21 @@
   ],
   "work": [
     {
+      "name": "Autodesk Research",
+      "position": "Research Intern",
+      "url": "https://www.research.autodesk.com/",
+      "startDate": "2026-09-01",
+      "endDate": "2027-01-31",
+      "summary": "Working on physics-based quadruped animal locomotion reconstruction and generation.",
+      "highlights": [
+        "Physics-based locomotion",
+        "Quadruped motion reconstruction & generation"
+      ]
+    },
+    {
       "name": "Shanda AI Research Tokyo",
       "position": "Research Scientist (Intern)",
-      "url": "https://jp.shanda.com/",
+      "url": "https://alayalab.ai/",
       "startDate": "2025-07-01",
       "summary": "Working on streaming human motion generation, optimized motion generation and humanoid simulation.",
       "endDate": "2026-03-31",
@@ -161,6 +173,16 @@
       "title": "Spring GX Student Scholarship",
       "date": "2024-2027",
       "url": "https://spring-gx.adm.s.u-tokyo.ac.jp/en/"
+    },
+    {
+      "title": "Freshman Scholarship",
+      "date": "2016",
+      "awarder": "Tsinghua University"
+    },
+    {
+      "title": "Gold Medal (First Prize), 31st Chinese Physics Olympiad (CPhO) Finals",
+      "date": "2014",
+      "awarder": "Chinese Physical Society · Hangzhou"
     }
   ],
   "skills": [

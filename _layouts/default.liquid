@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="{{ site.lang }}">
-  <!-- Head -->
   <head>
     {% if page.redirect %}
       {% if page.redirect == true %}
@@ -15,40 +14,96 @@
     {% include head.liquid %}
   </head>
 
-  <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
-    <!-- Header -->
-    {% include header.liquid %}
+  <body class="ed-body">
+    {% if site.enable_progressbar %}
+      <progress id="progress" value="0">
+        <div class="progress-container">
+          <span class="progress-bar"></span>
+        </div>
+      </progress>
+    {% endif %}
 
-    <!-- Content -->
-    <div class="container mt-5" role="main">
-      {% if page.toc and page.toc.sidebar %}
-        {% if page.toc.sidebar == 'right' %}
-          <div class="row">
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-          </div>
-        {% else %}
-          <div class="row">
-            <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
-            <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
-          </div>
+    <!-- Mobile Sticky Bar (visible < 900px) -->
+    {% assign current_url = page.url | default: '/' %}
+    <div class="ed-mobile-bar">
+      <a class="ed-mobile-brand" href="{{ '/' | relative_url }}">
+        <img src="{{ '/assets/img/icon2-3.jpg' | relative_url }}" alt="{{ site.first_name }} {{ site.last_name }}">
+        <span>{{ site.first_name }} {{ site.last_name }}</span>
+      </a>
+      <div class="ed-mobile-actions">
+        {% if site.search_enabled %}
+          <button class="ed-spine-tool-btn" type="button" onclick="openSearchModal()" aria-label="Search">
+            <i class="ti ti-search" aria-hidden="true"></i>
+          </button>
         {% endif %}
-      {% else %}
-        {{ content }}
-      {% endif %}
+        {% if site.enable_darkmode %}
+          <button class="ed-spine-tool-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+            <i class="ti ti-sun-moon" aria-hidden="true"></i>
+          </button>
+        {% endif %}
+        <button
+          id="ed-mobile-toggle"
+          class="ed-spine-tool-btn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="ed-mobile-drawer"
+        >
+          <i class="ti ti-menu-2" aria-hidden="true"></i>
+        </button>
+      </div>
     </div>
 
-    <!-- Footer -->
-    {% include footer.liquid %}
+    <nav id="ed-mobile-drawer" class="ed-mobile-drawer" aria-label="Mobile navigation">
+      <a class="{% if current_url == '/' or current_url == '/index.html' %}is-active{% endif %}" href="{{ '/' | relative_url }}">About</a>
+      <a class="{% if current_url contains '/publications' %}is-active{% endif %}" href="{{ '/publications/' | relative_url }}">Research</a>
+      <a class="{% if current_url contains '/blog' %}is-active{% endif %}" href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a class="{% if current_url contains '/travel' %}is-active{% endif %}" href="{{ '/travel/' | relative_url }}">Travel</a>
+      <a class="{% if current_url contains '/cv' %}is-active{% endif %}" href="{{ '/cv/' | relative_url }}">CV</a>
+    </nav>
+
+    <!-- 2-Column Swiss Spine Open Frame -->
+    <div class="ed-swiss-frame">
+      <!-- Left Sticky Spine -->
+      {% include header.liquid %}
+
+      <!-- Right Open Editorial Canvas -->
+      <main class="ed-canvas" role="main">
+        {{ content }}
+        {% include footer.liquid %}
+      </main>
+    </div>
+
+    <!-- Global Editorial Photo Lightbox -->
+    <div id="ed-lightbox" class="ed-lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+      <button id="ed-lightbox-close" class="ed-lightbox-close" type="button" aria-label="Close lightbox">&times;</button>
+      <button id="ed-lightbox-prev" class="ed-lightbox-nav ed-lightbox-prev" type="button" aria-label="Previous photo">&#8592;</button>
+      <button id="ed-lightbox-next" class="ed-lightbox-nav ed-lightbox-next" type="button" aria-label="Next photo">&#8594;</button>
+      <div class="ed-lightbox-dialog">
+        <div class="ed-lightbox-stage">
+          <img id="ed-lightbox-img" class="ed-lightbox-img" src="" alt="">
+        </div>
+        <div class="ed-lightbox-bar">
+          <div>
+            <h3 id="ed-lightbox-title" class="ed-lightbox-title"></h3>
+            <p id="ed-lightbox-caption" class="ed-lightbox-caption"></p>
+          </div>
+          <div id="ed-lightbox-exif" class="ed-lightbox-exif"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WeChat QR Modal -->
+    {% if site.data.socials.wechat_qr %}
+    <div id="ed-wechat-modal" class="ed-wechat-modal" role="dialog" aria-modal="true" aria-label="WeChat QR Code">
+      <div class="ed-wechat-card">
+        <button id="ed-wechat-close" class="ed-wechat-close" type="button" aria-label="Close">&times;</button>
+        <div class="ed-mono">WeChat</div>
+        <img src="{{ site.data.socials.wechat_qr | prepend: '/assets/img/' | relative_url }}" alt="WeChat QR code">
+        <div class="ed-mono" style="text-transform:none;">Scan to connect</div>
+      </div>
+    </div>
+    {% endif %}
 
     <!-- JavaScripts -->
     {% include scripts.liquid %}

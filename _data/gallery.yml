@@ -1,0 +1,99 @@
+# Travel & Visual Journal Gallery
+# ------------------------------------------------------------------
+# How to add your own travel photos:
+# 1. Place your photos inside `assets/img/travel/` (e.g. `kyoto-autumn.jpg`).
+# 2. Replace or append entries below with `src: "/assets/img/travel/..."`.
+# 3. Set `featured: true` on 4–5 favorites to display them in the Homepage Bento.
+# 4. `span` controls the grid rhythm: "wide" | "tall" | "standard".
+# ------------------------------------------------------------------
+# Note: The entries below currently use existing placeholder photography
+# from `assets/img/` so you can preview the full gallery & lightbox layout
+# right away — swap them anytime with your own travel shots!
+
+- id: golden-horizon
+  src: "/assets/img/6.jpg"
+  title: "First Light Over the Valley"
+  location: "Anatolia · Sample Frame"
+  album: "Landscapes"
+  date: "Autumn"
+  camera: "35mm · f/2.8"
+  caption: "Warm golden mist lifting off sculpted terrain as silhouettes drift across the horizon."
+  span: "wide"
+  featured: true
+
+- id: autumn-drift
+  src: "/assets/img/2.jpg"
+  title: "Falling Leaves in Bokeh"
+  location: "Woodland Trail · Sample Frame"
+  album: "Seasons"
+  date: "November"
+  camera: "50mm · f/1.8"
+  caption: "A quiet second suspended between breeze and ground — natural deformable dynamics in the wild."
+  span: "tall"
+  featured: true
+
+- id: city-perspective
+  src: "/assets/img/11.jpg"
+  title: "Hillside Geometry"
+  location: "San Francisco · Sample Frame"
+  album: "Urban"
+  date: "Spring"
+  camera: "50mm · f/4.0"
+  caption: "Steep urban grids framing architectural pyramids against crisp Pacific air."
+  span: "tall"
+  featured: true
+
+- id: mountain-tunnel
+  src: "/assets/img/1.jpg"
+  title: "Through the Granite Pass"
+  location: "Sierra Road · Sample Frame"
+  album: "Landscapes"
+  date: "Summer"
+  camera: "28mm · f/5.6"
+  caption: "Curving asphalt cutting through pine slopes and stone arches."
+  span: "standard"
+  featured: true
+
+- id: pacific-dusk
+  src: "/assets/img/4.jpg"
+  title: "Tide & Sunburst"
+  location: "Pacific Coast · Sample Frame"
+  album: "Landscapes"
+  date: "Late Summer"
+  camera: "24mm · f/8.0"
+  caption: "Low amber sunlight skimming across breaking foam and volcanic rock."
+  span: "wide"
+  featured: true
+
+- id: flatiron-sky
+  src: "/assets/img/10.jpg"
+  title: "Wedge Against Cerulean"
+  location: "New York · Sample Frame"
+  album: "Urban"
+  date: "Autumn"
+  camera: "35mm · f/4.0"
+  caption: "Beaux-Arts stone texture meeting a pale, calm afternoon sky."
+  span: "standard"
+  featured: false
+
+- id: emerald-facade
+  src: "/assets/img/8.jpg"
+  title: "Green Door Study"
+  location: "Old Town · Sample Frame"
+  album: "Urban"
+  date: "Summer"
+  camera: "40mm · f/2.8"
+  caption: "Minimalist symmetry in chalk white plaster and saturated emerald timber."
+  span: "standard"
+  featured: false
+
+- id: morning-desk
+  src: "/assets/img/12.jpg"
+  title: "Quiet Morning Pour"
+  location: "Studio Notes · Sample Frame"
+  album: "Quiet Moments"
+  date: "Winter"
+  camera: "50mm · f/2.0"
+  caption: "Soft window light before opening the terminal and sketching equations."
+  span: "standard"
+  featured: false

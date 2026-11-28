@@ -1,0 +1,104 @@
+# Curated research publications for Homepage Bento & Research Archive
+
+- id: flood-diffusion
+  title: "FloodDiffusion: Tailored Diffusion Forcing for Streaming Motion Generation"
+  authors: "Yiyi Cai, <strong>Yuhan Wu</strong>, et al."
+  venue: "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  venue_short: "CVPR 2026"
+  year: 2026
+  category: "generative"
+  selected: true
+  preview_video: "/assets/img/publication_preview/flooddiffusion.mp4"
+  preview_alt: "FloodDiffusion streaming human motion generation demo"
+  summary: "Tailored diffusion forcing framework enabling low-latency, coherent streaming human motion generation for interactive digital characters."
+  abstract: "We present FloodDiffusion, a tailored diffusion forcing framework designed for streaming human motion generation. By aligning noise schedules with streaming temporal horizons, our method synthesizes responsive, physically plausible character motion in real time."
+  website: "https://shandaai.github.io/FloodDiffusion/"
+  bibtex: |
+    @inproceedings{cai2026flooddiffusion,
+      title     = {FloodDiffusion: Tailored Diffusion Forcing for Streaming Motion Generation},
+      author    = {Cai, Yiyi and Wu, Yuhan and others},
+      booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+      year      = {2026}
+    }
+
+- id: blendsim
+  title: "BlendSim: Simulation on Parametric Blendshapes using Spacetime Projective Dynamics"
+  authors: "<strong>Yuhan Wu</strong>, Nobuyuki Umetani"
+  venue: "Computer Graphics Forum (Eurographics 2025)"
+  venue_short: "Eurographics 2025"
+  year: 2025
+  category: "simulation"
+  selected: true
+  preview: "/assets/pages/blendsim/0.gif"
+  preview_alt: "BlendSim spacetime projective dynamics simulation preview"
+  summary: "Editable, lightweight physics-based animation by optimizing continuous parametric Bézier blendshape trajectories via spacetime projective dynamics."
+  abstract: "We propose BlendSim, a novel framework for editable simulation using spacetime optimization on a lightweight animation representation. By representing vertex motion trajectories using continuous parametric Bézier splines with variable keyframe times, our fully differentiable representation integrates collisions and cyclic motion constraints while leveraging projective dynamics for fast, stable simulation compatible with glTF workflows."
+  website: "/pages/blendsim/"
+  pdf: "/assets/pages/blendsim/final.pdf"
+  doi: "https://doi.org/10.1111/cgf.70068"
+  video: "https://www.youtube.com/watch?v=u0uVMSpC1ik"
+  bibtex: |
+    @article{wu2025blendsim,
+      author  = {Wu, Yuhan and Umetani, Nobuyuki},
+      title   = {BlendSim: Simulation on Parametric Blendshapes using Spacetime Projective Dynamics},
+      journal = {Computer Graphics Forum},
+      volume  = {44},
+      number  = {2},
+      pages   = {e70068},
+      year    = {2025},
+      doi     = {10.1111/cgf.70068}
+    }
+
+- id: mio
+  title: "M.I.O: Towards Interactive Intelligence for Digital Humans"
+  authors: "<strong>Yuhan Wu</strong>, and collaborators."
+  venue: "Technical Report, Shanda AI Research"
+  venue_short: "Tech Report 2025"
+  year: 2025
+  category: "generative"
+  selected: true
+  preview: "/assets/img/publication_preview/mio-teaser.png"
+  preview_fit: "contain"
+  preview_alt: "M.I.O interactive intelligence framework for digital humans"
+  summary: "An integrated interactive intelligence framework advancing responsive, multimodal digital human perception, reasoning, and expressive motion."
+  abstract: "M.I.O explores interactive intelligence for digital humans, bridging multimodal understanding with real-time expressive motion and physical interaction."
+  website: "https://arxiv.org/abs/2512.13674"
+  arxiv: "https://arxiv.org/abs/2512.13674"
+  bibtex: |
+    @techreport{cai2025mio,
+      title         = {M.I.O: Towards Interactive Intelligence for Digital Humans},
+      author        = {Cai, Yiyi and Chu, Xuangeng and Gao, Xiwei and Gong, Sitong and Huang, Yifei and Kang, Caixin and Li, Kunhang and Liu, Haiyang and Liu, Ruicong and Liu, Yun and Ng, Dianwen and Su, Zixiong and Wu, Erwin and Wu, Yuhan and Yan, Dingkun and Yan, Tianyu and Zeng, Chang and Zheng, Bo and Zhou, You},
+      institution   = {Shanda AI},
+      year          = {2025},
+      eprint        = {2512.13674},
+      archivePrefix = {arXiv}
+    }
+
+- id: control-pbd
+  title: "Two-Way Coupling of Skinning Transformations and Position Based Dynamics"
+  authors: "<strong>Yuhan Wu</strong>, Nobuyuki Umetani"
+  venue: "Proceedings of the ACM on Computer Graphics and Interactive Techniques (SCA 2023)"
+  venue_short: "SCA 2023"
+  year: 2023
+  category: "simulation"
+  selected: true
+  preview: "/assets/pages/control_pbd/1.gif"
+  preview_alt: "Two-way coupling of skinning transformations and PBD character animation"
+  summary: "Unifying interactive skinning controls with complementary Position Based Dynamics for vibrant, stable, real-time secondary character motion."
+  abstract: "We propose a novel interactive framework that unifies skinning transformations and kinematic simulations using position-based dynamics (PBD). By introducing lightweight optimization for skinning transformations alongside a position-based complementary subspace constraint, our method combines the controllability and shape preservation of skinning with the unconditional stability and speed of PBD."
+  website: "/pages/control_pbd/"
+  pdf: "/assets/pages/control_pbd/final.pdf"
+  doi: "https://doi.org/10.1145/3606930"
+  code: "https://github.com/yoharol/spine-runtimes-compdyn/tree/4.1/spine-libgdx/mesh_physics"
+  bibtex: |
+    @article{wu2023twoway,
+      author     = {Wu, Yuhan and Umetani, Nobuyuki},
+      title      = {Two-Way Coupling of Skinning Transformations and Position Based Dynamics},
+      journal    = {Proc. ACM Comput. Graph. Interact. Tech.},
+      volume     = {6},
+      number     = {3},
+      articleno  = {47},
+      numpages   = {18},
+      year       = {2023},
+      doi        = {10.1145/3606930}
+    }

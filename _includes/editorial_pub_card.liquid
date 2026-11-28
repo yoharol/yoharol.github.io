@@ -1,0 +1,91 @@
+{% assign pub = include.pub %}
+{% assign prefix = include.prefix | default: 'pub' %}
+<article class="ed-pub-item" data-filter-item="research" data-filter-tags="{{ pub.category }},{{ pub.year }}">
+  <div class="ed-pub-media {% if pub.preview_fit == 'contain' %}ed-pub-media--contain{% endif %}">
+    {% if pub.preview_video %}
+      {% if pub.website %}
+        <a class="ed-pub-media-link" href="{{ pub.website | relative_url }}" {% if pub.website contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>
+          <video autoplay loop muted playsinline preload="metadata" aria-label="{{ pub.preview_alt | default: pub.title }}">
+            <source src="{{ pub.preview_video | relative_url }}" type="video/mp4">
+          </video>
+        </a>
+      {% else %}
+        <video autoplay loop muted playsinline preload="metadata" aria-label="{{ pub.preview_alt | default: pub.title }}">
+          <source src="{{ pub.preview_video | relative_url }}" type="video/mp4">
+        </video>
+      {% endif %}
+    {% elsif pub.preview %}
+      {% if pub.website %}
+        <a class="ed-pub-media-link" href="{{ pub.website | relative_url }}" {% if pub.website contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>
+          <img src="{{ pub.preview | relative_url }}" alt="{{ pub.preview_alt | default: pub.title }}" loading="lazy">
+        </a>
+      {% else %}
+        <img src="{{ pub.preview | relative_url }}" alt="{{ pub.preview_alt | default: pub.title }}" loading="lazy">
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="ed-pub-venue-line">{{ pub.venue_short }}</div>
+
+  <h3 class="ed-pub-title">
+    {% if pub.website %}
+      <a href="{{ pub.website | relative_url }}" {% if pub.website contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>
+        {{ pub.title }}
+      </a>
+    {% else %}
+      {{ pub.title }}
+    {% endif %}
+  </h3>
+
+  <p class="ed-pub-authors">{{ pub.authors }}</p>
+  <p class="ed-pub-summary">{{ pub.summary }}</p>
+
+  <div class="ed-pub-links">
+    {% if pub.website %}
+      <a
+        class="ed-pub-link ed-pub-link--primary"
+        href="{{ pub.website | relative_url }}"
+        {% if pub.website contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}
+      >
+        Project &rarr;
+      </a>
+    {% endif %}
+    {% if pub.pdf %}
+      <a class="ed-pub-link" href="{{ pub.pdf | relative_url }}" target="_blank" rel="noopener noreferrer">PDF</a>
+    {% endif %}
+    {% if pub.arxiv %}
+      <a class="ed-pub-link" href="{{ pub.arxiv }}" target="_blank" rel="noopener noreferrer">arXiv</a>
+    {% endif %}
+    {% if pub.doi %}
+      <a class="ed-pub-link" href="{{ pub.doi }}" target="_blank" rel="noopener noreferrer">DOI</a>
+    {% endif %}
+    {% if pub.code %}
+      <a class="ed-pub-link" href="{{ pub.code }}" target="_blank" rel="noopener noreferrer">Code</a>
+    {% endif %}
+    {% if pub.video %}
+      <a class="ed-pub-link" href="{{ pub.video }}" target="_blank" rel="noopener noreferrer">Video</a>
+    {% endif %}
+    {% if pub.abstract %}
+      <button class="ed-pub-link" type="button" data-drawer-target="{{ prefix }}-abs-{{ pub.id }}">Abstract</button>
+    {% endif %}
+    {% if pub.bibtex %}
+      <button class="ed-pub-link" type="button" data-drawer-target="{{ prefix }}-bib-{{ pub.id }}">BibTeX</button>
+    {% endif %}
+  </div>
+
+  {% if pub.abstract %}
+    <div id="{{ prefix }}-abs-{{ pub.id }}" class="ed-pub-drawer">
+      {{ pub.abstract }}
+    </div>
+  {% endif %}
+
+  {% if pub.bibtex %}
+    <div id="{{ prefix }}-bib-{{ pub.id }}" class="ed-pub-drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="ed-mono">BibTeX</span>
+        <button class="ed-pub-link" type="button" data-copy-bib="{{ prefix }}-bib-code-{{ pub.id }}">Copy</button>
+      </div>
+      <pre id="{{ prefix }}-bib-code-{{ pub.id }}">{{ pub.bibtex | strip }}</pre>
+    </div>
+  {% endif %}
+</article>

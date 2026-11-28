@@ -1,0 +1,14 @@
+# Recent academic updates displayed on the Homepage
+# Add newest items at the top.
+
+- date: "2026.09"
+  text: 'Joined <a class="ed-ulink" href="https://www.research.autodesk.com/" target="_blank" rel="noopener noreferrer">Autodesk Research</a> as a Research Intern working on physics-based quadruped locomotion.'
+
+- date: "2026"
+  text: '<a class="ed-ulink" href="https://shandaai.github.io/FloodDiffusion/" target="_blank" rel="noopener noreferrer">FloodDiffusion</a> accepted to <strong>CVPR 2026</strong>.'
+
+- date: "2025.10"
+  text: 'Visited Carnegie Mellon University as a Visiting PhD Student hosted by Prof. <a class="ed-ulink" href="https://www.cs.cmu.edu/~minchenl/#sec_group" target="_blank" rel="noopener noreferrer">Minchen Li</a>.'
+
+- date: "2025"
+  text: '<a class="ed-ulink" href="/pages/blendsim/">BlendSim</a> published in <em>Computer Graphics Forum</em> (<strong>Eurographics 2025</strong>).'
