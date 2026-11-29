@@ -9,12 +9,26 @@ ninja.data = [{
     handler: () => {
       window.location.href = "/";
     },
-  },{id: "nav-blog",
-          title: "blog",
+  },{id: "nav-research",
+          title: "Research",
+          description: "Publications and open-source tools in interactive physics simulation, deformable bodies, character animation, and streaming motion generation.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-blog",
+          title: "Blog",
           description: "",
           section: "Navigation",
           handler: () => {
             window.location.href = "/blog/";
+          },
+        },{id: "nav-travel",
+          title: "Travel",
+          description: "Travel photography and visual field notes collected along the way.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/travel/";
           },
         },{id: "nav-cv",
           title: "CV",

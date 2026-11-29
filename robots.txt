@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://yoharol.github.io/sitemap.xml
+Sitemap: https://yuhan-wu.xyz/sitemap.xml
