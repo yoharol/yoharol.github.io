@@ -16,6 +16,13 @@
   },
   "publications": [
     {
+      "name": "Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights",
+      "publisher": "Preprint (with Code & PokeRTrace Benchmark)",
+      "url": "https://yuhan-wu.xyz/EvolvingGaussianSubspace/",
+      "releaseDate": "2026",
+      "summary": "<b>Yuhan Wu</b>*, Ruihan Gao*, Yiyi Cai, Minchen Li, Nobuyuki Umetani."
+    },
+    {
       "name": "M.I.O: Towards Interactive Intelligence for Digital Humans",
       "publisher": "Technical Report, Shanda AI",
       "url": "https://shandaai.github.io/project_mio_page/",

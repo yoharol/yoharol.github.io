@@ -1,6 +1,9 @@
 # Recent academic updates displayed on the Homepage
 # Add newest items at the top.
 
+- date: "2026.12"
+  text: 'Released <a class="ed-ulink" href="https://yuhan-wu.xyz/EvolvingGaussianSubspace/" target="_blank" rel="noopener noreferrer">Evolving Gaussian Subspace</a> with code and the <strong>PokeRTrace</strong> visual-force benchmark.'
+
 - date: "2026.09"
   text: 'Joined <a class="ed-ulink" href="https://www.research.autodesk.com/" target="_blank" rel="noopener noreferrer">Autodesk Research</a> as a Research Intern working on physics-based quadruped locomotion.'
 

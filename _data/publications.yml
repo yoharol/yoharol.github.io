@@ -1,5 +1,30 @@
 # Curated research publications for Homepage Bento & Research Archive
 
+- id: evolving-gaussian-subspace
+  title: "Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights"
+  authors: "<strong>Yuhan Wu</strong><sup>*</sup>, Ruihan Gao<sup>*</sup>, Yiyi Cai, Minchen Li, Nobuyuki Umetani"
+  venue: "Preprint (with code & PokeRTrace benchmark)"
+  venue_short: "Preprint 2026"
+  year: 2026
+  category: "simulation"
+  selected: true
+  preview: "/assets/img/publication_preview/evolving-gaussian-subspace.png"
+  preview_fit: "contain"
+  preview_alt: "Evolving Gaussian Subspace teaser showing visual/force tracking, adaptive subspace material estimation, and predictive simulation"
+  summary: "Inverse simulation framework adapting low-dimensional Gaussian skinning subspaces per frame for ~30x faster spatially varying material identification and direct transfer to full-order FEM."
+  abstract: "Inferring material parameters of deformable objects from real-world interactions requires repeated equilibrium solves and sensitivity analyses, which are expensive in full-order finite element models. We introduce Evolving Gaussian Subspace, an inverse simulation framework that adapts a low-dimensional deformation subspace to each observed frame. Within this subspace, Gaussian skinning weights blend local affine transformations to produce a smooth deformation field. By jointly optimizing the Gaussian kernels and affine transformations under the prescribed boundary condition, we adapt the skinning weights to capture localized deformations caused by probe indentation. We then hold each frame's adapted subspace fixed and estimate a shared, spatially varying material field from the observed responses. We evaluate our method on the public PokeFlex dataset and introduce PokeRTrace, a benchmark pairing visual observations with force measurements. The estimated material field predicts responses to unseen interactions and transfers directly to a full-order finite element model without refitting. Material identification with our method is approximately 30x faster than with the full-order finite element method."
+  website: "https://yuhan-wu.xyz/EvolvingGaussianSubspace/"
+  code: "https://github.com/yoharol/EvolvingGaussianSubspace"
+  video: "https://yuhan-wu.xyz/EvolvingGaussianSubspace/#video"
+  bibtex: |
+    @misc{wu2026evolving,
+      title        = {Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights},
+      author       = {Wu, Yuhan and Gao, Ruihan and Cai, Yiyi and Li, Minchen and Umetani, Nobuyuki},
+      year         = {2026},
+      howpublished = {\url{https://yuhan-wu.xyz/EvolvingGaussianSubspace/}},
+      note         = {Code: \url{https://github.com/yoharol/EvolvingGaussianSubspace}}
+    }
+
 - id: flood-diffusion
   title: "FloodDiffusion: Tailored Diffusion Forcing for Streaming Motion Generation"
   authors: "Yiyi Cai, <strong>Yuhan Wu</strong>, et al."
