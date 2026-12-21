@@ -1168,6 +1168,13 @@ progress#progress::-moz-progress-bar { background: linear-gradient(90deg, var(--
   color: var(--ed-ink-secondary);
 }
 
+.ed-cv-publication-image {
+  float: right;
+  width: min(36%, 280px);
+  height: auto;
+  margin: 0 0 8px 16px;
+}
+
 .ed-timeline-tags {
   margin-top: 6px;
   font-family: var(--ed-font-mono);

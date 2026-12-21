@@ -1,5 +1,28 @@
 # Curated research publications for Homepage Bento & Research Archive
 
+- id: physfauna
+  title: "PhysFauna: World-Grounded 3D Quadruped Motion Across Species"
+  authors: "<strong>Yuhan Wu</strong>, Jenmy Zhang"
+  venue: "Preprint · Autodesk Research"
+  venue_short: "Preprint 2026"
+  year: 2026
+  category: "simulation"
+  selected: true
+  preview: "/assets/img/publication_preview/physfauna.jpg"
+  preview_fit: "contain"
+  preview_alt: "PhysFauna teaser showing input video and world-grounded 3D quadruped motion"
+  summary: "Reconstructs world-grounded 3D quadruped motion from 2D keypoint tracks and camera estimates across 23 species. Includes a dataset of 20,906 paired text, video, and motion clips."
+  website: "https://yuhan-wu.xyz/PhysFauna/"
+  pdf: "https://yuhan-wu.xyz/PhysFauna/assets/PhysFauna_paper.pdf"
+  code: "https://github.com/yoharol/PhysFauna"
+  bibtex: |
+    @article{wu2026physfauna,
+      title   = {PhysFauna: World-Grounded 3D Quadruped Motion Across Species},
+      author  = {Wu, Yuhan and Zhang, Jenmy},
+      journal = {arXiv preprint},
+      year    = {2026}
+    }
+
 - id: evolving-gaussian-subspace
   title: "Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights"
   authors: "<strong>Yuhan Wu</strong><sup>*</sup>, Ruihan Gao<sup>*</sup>, Yiyi Cai, Minchen Li, Nobuyuki Umetani"

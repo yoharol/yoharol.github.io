@@ -30,7 +30,7 @@ layout: default
 <nav class="ed-cv-jump" aria-label="CV sections">
   {% if r.education.size > 0 %}<a href="#cv-education">Education</a>{% endif %}
   {% if r.work.size > 0 %}<a href="#cv-experience">Experience</a>{% endif %}
-  {% if r.publications.size > 0 %}<a href="#cv-publications">Publications</a>{% endif %}
+  {% if r.publications.size > 0 %}<a href="#cv-publications">Research &amp; Publications</a>{% endif %}
   {% if r.projects.size > 0 %}<a href="#cv-projects">Projects</a>{% endif %}
   {% if r.awards.size > 0 %}<a href="#cv-awards">Awards</a>{% endif %}
   {% if r.skills.size > 0 %}<a href="#cv-skills">Skills &amp; Languages</a>{% endif %}
@@ -75,7 +75,7 @@ layout: default
       {% for job in r.work %}
         <div class="ed-timeline-item">
           <div class="ed-timeline-date">
-            {{ job.startDate | slice: 0, 7 }} — {{ job.endDate | slice: 0, 7 | default: 'Present' }}
+            {{ job.startDate | slice: 0, 7 }} — {{ job.endDate | slice: 0, 7 | default: 'Present' }}{% if job.endDateExpected %} (expected){% endif %}
           </div>
           <div>
             <h3 class="ed-timeline-title">
@@ -85,7 +85,7 @@ layout: default
                 {{ job.name }}
               {% endif %}
             </h3>
-            <p class="ed-timeline-sub"><strong>{{ job.position }}</strong></p>
+            <p class="ed-timeline-sub"><strong>{{ job.position }}</strong>{% if job.location %} · {{ job.location }}{% endif %}</p>
             {% if job.summary %}
               <p class="ed-timeline-desc">{{ job.summary }}</p>
             {% endif %}
@@ -102,7 +102,7 @@ layout: default
 {% if r.publications and r.publications.size > 0 %}
   <section class="ed-cv-section" id="cv-publications">
     <h2 class="ed-cv-section-title">
-      <span>Publications</span>
+      <span>Research &amp; Publications</span>
       <a class="ed-more-link" href="{{ '/publications/' | relative_url }}">Detailed view &rarr;</a>
     </h2>
     <div class="ed-timeline">
@@ -110,6 +110,9 @@ layout: default
         <div class="ed-timeline-item">
           <div class="ed-timeline-date">{{ pub.releaseDate }}</div>
           <div>
+            {% if pub.image %}
+              <img class="ed-cv-publication-image" src="{{ pub.image | relative_url }}" alt="{{ pub.imageAlt | escape }}" loading="lazy">
+            {% endif %}
             <h3 class="ed-timeline-title">
               {% if pub.url %}
                 <a href="{{ pub.url | relative_url }}" {% if pub.url contains '://' %}target="_blank" rel="noopener noreferrer"{% endif %}>
@@ -122,6 +125,9 @@ layout: default
             <p class="ed-timeline-sub" style="font-family:var(--ed-font-serif); font-style:italic;">{{ pub.publisher }}</p>
             {% if pub.summary %}
               <p class="ed-timeline-desc">{{ pub.summary }}</p>
+            {% endif %}
+            {% if pub.description %}
+              <p class="ed-timeline-desc">{{ pub.description }}</p>
             {% endif %}
           </div>
         </div>

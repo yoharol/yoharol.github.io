@@ -5,7 +5,7 @@
     "image": "icon.jpg",
     "email": "yoharol@outlook.com",
     "url": "https://yoharol.github.io/pages/myself",
-    "summary": "I was once a game designer and creator working in the game industry, and now a PhD student at the University of Tokyo.",
+    "summary": "I am a Computer Graphics PhD student at The University of Tokyo and a Research Intern at Autodesk Research in Toronto. I previously worked as a game designer and was a visiting researcher at Carnegie Mellon University. I specialize in interactive and real-time physics simulation for deformable bodies and character animation, with hands-on experience in C++, CUDA, PyTorch, and NVIDIA Warp. My research connects high-fidelity simulation with interactive applications in character animation, physics-integrated creation, and differentiable physics.",
     "profiles": [
       {
         "network": "Twitter",
@@ -16,11 +16,24 @@
   },
   "publications": [
     {
+      "name": "PhyMo: Physically Grounded 3D Animal Motion from 2D Keypoint Tracks",
+      "publisher": "Research Technical Report, Autodesk Research",
+      "url": "https://yuhan-wu.xyz/PhyMo/",
+      "releaseDate": "2026",
+      "summary": "<b>Yuhan Wu</b>, Jenmy Zhang.",
+      "description": "Reconstructed 20,906 motion clips across 23 quadruped species. The trained model reconstructs world-space 3D motion from 2D keypoint tracks and camera parameters in a median of 3.1 ms per clip on GPU.",
+      "image": "/assets/img/publication_preview/phymo-horse-tiger.jpg",
+      "imageAlt": "Horse and tiger examples, with video and skeleton overlays on the left and PhyMo 3D reconstructions on the right."
+    },
+    {
       "name": "Evolving Gaussian Subspace: Physics-Based Deformation Reconstruction with Adaptive Skinning Weights",
       "publisher": "Preprint (with Code & PokeRTrace Benchmark)",
       "url": "https://yuhan-wu.xyz/EvolvingGaussianSubspace/",
       "releaseDate": "2026",
-      "summary": "<b>Yuhan Wu</b>*, Ruihan Gao*, Yiyi Cai, Minchen Li, Nobuyuki Umetani."
+      "summary": "<b>Yuhan Wu</b>*, Ruihan Gao*, Yiyi Cai, Minchen Li, Nobuyuki Umetani. (*Equal contribution.)",
+      "description": "Used adaptive Gaussian skinning subspaces to identify spatially varying material properties about 30× faster than full-order FEM. The estimated properties transfer directly to full-order simulation. Introduced PokeRTrace, a benchmark pairing visual observations with force measurements.",
+      "image": "/assets/img/publication_preview/evolving-gaussian-predictive-simulation.png",
+      "imageAlt": "Three real-world indentation tests above their corresponding predictive simulations."
     },
     {
       "name": "M.I.O: Towards Interactive Intelligence for Digital Humans",
@@ -58,22 +71,24 @@
       "url": "https://www.research.autodesk.com/",
       "startDate": "2026-09-01",
       "endDate": "2027-01-31",
-      "summary": "Working on physics-based quadruped animal locomotion reconstruction and generation.",
+      "endDateExpected": true,
+      "summary": "Developed PhyMo, a physics-informed pipeline for recovering world-space 3D quadruped motion from monocular 2D keypoint tracks. Used skeleton and foot-contact constraints to build training data for fast neural reconstruction.",
       "highlights": [
-        "Physics-based locomotion",
-        "Quadruped motion reconstruction & generation"
-      ]
+        "Physics-informed motion reconstruction",
+        "Quadruped animation"
+      ],
+      "location": "Toronto, Canada"
     },
     {
       "name": "Shanda AI Research Tokyo",
       "position": "Research Scientist (Intern)",
       "url": "https://alayalab.ai/",
       "startDate": "2025-07-01",
-      "summary": "Working on streaming human motion generation, optimized motion generation and humanoid simulation.",
+      "summary": "Developed and evaluated methods for streaming human motion generation and motion refinement. Built processing pipelines for human motion data and managed humanoid simulation assets.",
       "endDate": "2026-03-31",
       "highlights": [
         "Generative human motion",
-        "Diffusion models with transformation (DiT)"
+        "Diffusion transformers (DiT)"
       ]
     },
     {
@@ -112,7 +127,7 @@
       "url": "https://cgenglab.github.io/en/authors/admin/"
     },
     {
-      "institution": "Carneige Mellon University",
+      "institution": "Carnegie Mellon University",
       "area": "Computer Graphics",
       "studyType": "Visiting PhD Student",
       "supervisor": "Minchen Li",
